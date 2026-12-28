@@ -82,7 +82,6 @@
 };
 
 &num_word {  // num-word
-    layers = <NUM>;
     continue-list = <BSPC DEL DOT COMMA MINUS FSLH EQUAL LSHFT>;
 };
 

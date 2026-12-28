@@ -2,6 +2,36 @@
 
 zmk-config for [duet](https://github.com/zzeneg/duet).
 
+## Build
+
+The West manifest follows the `development` branch of [mattmasc/zmk](https://github.com/mattmasc/zmk/tree/development).
+Run either build method from the root of your `zmk-config` checkout on the `development` branch.
+Both methods write the nice!nano v2 firmware to `build/artifacts/duet-zmk.uf2`.
+
+### Docker
+
+The Docker image includes West and the Zephyr ARM toolchain. With Docker running, use Bash to run:
+
+```bash
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --volume "$PWD:/work" \
+  --workdir /work \
+  zmkfirmware/zmk-build-arm:stable \
+  bash -c 'source init_zmk.sh && build_duet'
+```
+
+The first run downloads the firmware dependencies into `build/workspace`.
+Later builds reuse that workspace and fetch updates to the firmware branch.
+
+### Local toolchain
+
+With West and a Zephyr 4.1 ARM toolchain installed, run:
+
+```bash
+source init_zmk.sh && build_duet
+```
+
 ## Keymap
 
 `(|)` outputs () and puts cursor in the middle

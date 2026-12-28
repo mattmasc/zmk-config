@@ -1,11 +1,11 @@
 manifest:
   remotes:
-    - name: urob
-      url-base: https://github.com/urob
+    - name: mattmasc
+      url-base: https://github.com/mattmasc
   projects:
     - name: zmk
-      remote: urob
-      revision: main
+      remote: mattmasc
+      revision: development
       import: app/west.yml
   self:
     path: config

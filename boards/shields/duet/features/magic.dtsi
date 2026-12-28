@@ -75,39 +75,84 @@
     MAGIC_MACRO(magicR_comm, &kp SPACE &kp B &kp U &kp T &kp SPACE)
     MAGIC_MACRO(magicR_hash, &kp I &kp N &kp C &kp L &kp U &kp D &kp E &kp SPACE)
 
-    #define DEAD_ANTE 0x070100
-
-    labeled_dead_ante: labeled_key_repeat {
-        compatible = "zmk,behavior-macro";
-        label = "labeled_dead_ante";
-        #binding-cells = <0>;
-        wait-ms = <0>;
-        tap-ms = <0>;
-        bindings = <&macro_tap &kp DEAD_ANTE>;
-    };
+    #define MAGIC_TRIGGER(NAME, KEY, ACTION) \
+        NAME { \
+            trigger-keys = <KEY>; \
+            max-prior-idle-ms = <ADAPTIVE_KEY_TIMEOUT>; \
+            bindings = <ACTION>; \
+        };
 
     magicL: magicL {
-        compatible = "zmk,behavior-antecedent-morph";
+        compatible = "zmk,behavior-adaptive-key";
         #binding-cells = <0>;
-        max-delay-ms = <ADAPTIVE_KEY_TIMEOUT>;
-        defaults = <&labeled_dead_ante>;
-        antecedents = <
-                       A B C D E F G H I J K L M N O P Q R S T U V W X Y Z SPACE DOT COMMA HASH >;
-        bindings =    <
-                       &magicL_a &magicL_b &magicL_c &magicL_d &magicL_e &magicL_f &magicL_g &magicL_h &magicL_i &magicL_j &magicL_k &magicL_l &magicL_m &magicL_n &magicL_o
-                       &magicL_p &magicL_q &magicL_r &magicL_s &magicL_t &magicL_u &magicL_v &magicL_w &magicL_x &magicL_y &magicL_z &magicL_space &magicL_dot &magicL_comm &magicL_hash >;
+        bindings = <&none>;
+
+        MAGIC_TRIGGER(after_a, A, &magicL_a)
+        MAGIC_TRIGGER(after_b, B, &magicL_b)
+        MAGIC_TRIGGER(after_c, C, &magicL_c)
+        MAGIC_TRIGGER(after_d, D, &magicL_d)
+        MAGIC_TRIGGER(after_e, E, &magicL_e)
+        MAGIC_TRIGGER(after_f, F, &magicL_f)
+        MAGIC_TRIGGER(after_g, G, &magicL_g)
+        MAGIC_TRIGGER(after_h, H, &magicL_h)
+        MAGIC_TRIGGER(after_i, I, &magicL_i)
+        MAGIC_TRIGGER(after_j, J, &magicL_j)
+        MAGIC_TRIGGER(after_k, K, &magicL_k)
+        MAGIC_TRIGGER(after_l, L, &magicL_l)
+        MAGIC_TRIGGER(after_m, M, &magicL_m)
+        MAGIC_TRIGGER(after_n, N, &magicL_n)
+        MAGIC_TRIGGER(after_o, O, &magicL_o)
+        MAGIC_TRIGGER(after_p, P, &magicL_p)
+        MAGIC_TRIGGER(after_q, Q, &magicL_q)
+        MAGIC_TRIGGER(after_r, R, &magicL_r)
+        MAGIC_TRIGGER(after_s, S, &magicL_s)
+        MAGIC_TRIGGER(after_t, T, &magicL_t)
+        MAGIC_TRIGGER(after_u, U, &magicL_u)
+        MAGIC_TRIGGER(after_v, V, &magicL_v)
+        MAGIC_TRIGGER(after_w, W, &magicL_w)
+        MAGIC_TRIGGER(after_x, X, &magicL_x)
+        MAGIC_TRIGGER(after_y, Y, &magicL_y)
+        MAGIC_TRIGGER(after_z, Z, &magicL_z)
+        MAGIC_TRIGGER(after_space, SPACE, &magicL_space)
+        MAGIC_TRIGGER(after_dot, DOT, &magicL_dot)
+        MAGIC_TRIGGER(after_comm, COMMA, &magicL_comm)
+        MAGIC_TRIGGER(after_hash, HASH, &magicL_hash)
     };
 
     magicR: magicR {
-        compatible = "zmk,behavior-antecedent-morph";
+        compatible = "zmk,behavior-adaptive-key";
         #binding-cells = <0>;
-        max-delay-ms = <ADAPTIVE_KEY_TIMEOUT>;
-        defaults = <&labeled_dead_ante>;
-        antecedents = <
-                       A B C D E F G H I J K L M N O P Q R S T U V W X Y Z SPACE DOT COMMA HASH >;
-        bindings =    <
-                       &magicR_a &magicR_b &magicR_c &magicR_d &magicR_e &magicR_f &magicR_g &magicR_h &magicR_i &magicR_j &magicR_k &magicR_l &magicR_m &magicR_n &magicR_o
-                       &magicR_p &magicR_q &magicR_r &magicR_s &magicR_t &magicR_u &magicR_v &magicR_w &magicR_x &magicR_y &magicR_z &magicR_space &magicR_dot &magicR_comm &magicR_hash >;
-    };
+        bindings = <&none>;
 
+        MAGIC_TRIGGER(after_a, A, &magicR_a)
+        MAGIC_TRIGGER(after_b, B, &magicR_b)
+        MAGIC_TRIGGER(after_c, C, &magicR_c)
+        MAGIC_TRIGGER(after_d, D, &magicR_d)
+        MAGIC_TRIGGER(after_e, E, &magicR_e)
+        MAGIC_TRIGGER(after_f, F, &magicR_f)
+        MAGIC_TRIGGER(after_g, G, &magicR_g)
+        MAGIC_TRIGGER(after_h, H, &magicR_h)
+        MAGIC_TRIGGER(after_i, I, &magicR_i)
+        MAGIC_TRIGGER(after_j, J, &magicR_j)
+        MAGIC_TRIGGER(after_k, K, &magicR_k)
+        MAGIC_TRIGGER(after_l, L, &magicR_l)
+        MAGIC_TRIGGER(after_m, M, &magicR_m)
+        MAGIC_TRIGGER(after_n, N, &magicR_n)
+        MAGIC_TRIGGER(after_o, O, &magicR_o)
+        MAGIC_TRIGGER(after_p, P, &magicR_p)
+        MAGIC_TRIGGER(after_q, Q, &magicR_q)
+        MAGIC_TRIGGER(after_r, R, &magicR_r)
+        MAGIC_TRIGGER(after_s, S, &magicR_s)
+        MAGIC_TRIGGER(after_t, T, &magicR_t)
+        MAGIC_TRIGGER(after_u, U, &magicR_u)
+        MAGIC_TRIGGER(after_v, V, &magicR_v)
+        MAGIC_TRIGGER(after_w, W, &magicR_w)
+        MAGIC_TRIGGER(after_x, X, &magicR_x)
+        MAGIC_TRIGGER(after_y, Y, &magicR_y)
+        MAGIC_TRIGGER(after_z, Z, &magicR_z)
+        MAGIC_TRIGGER(after_space, SPACE, &magicR_space)
+        MAGIC_TRIGGER(after_dot, DOT, &magicR_dot)
+        MAGIC_TRIGGER(after_comm, COMMA, &magicR_comm)
+        MAGIC_TRIGGER(after_hash, HASH, &magicR_hash)
+    };
 };
