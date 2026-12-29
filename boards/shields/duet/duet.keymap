@@ -113,16 +113,16 @@ ___        ___       ___     ___     ___                                        
         symbol_layer {
 /*
 ________|   ?   |   }   |   ]   |   )   |   &   |                                  |   "   |   _   |   <   |   >   |   #   |________
-|  XXX  |   %   |   {   |   [   |   (   |   |   |                                  |   '   |   =   |   +   |   -   |   !   | acute |
-|  XXX  |   ;   |   $   |   @   |   :   |   ~   |________                  ________|   `   |   /   |   *   |   \   |   ^   |  XXX  |
+|   è   |   %   |   {   |   [   |   (   |   |   |                                  |   '   |   =   |   +   |   -   |   !   | acute |
+|   é   |   ;   |   $   |   @   |   :   |   ~   |________                  ________|   `   |   /   |   *   |   \   |   ^   |  XXX  |
                                 |  ___  |  ___  |  ___  |                  |  ___  |  ___  |  ___  |
 
 |  ___  |  ___  |  ___  |  ___  |  ___  |                                                          |  ___  |  ___  |  ___  |
 */
             bindings = <
       &kp QMARK            &kp RBRC          &kp RBKT           &kp RPAR           &kp AMPS                      &morph_dqt    &kp UNDER         &morph_lt        &kp GT           &kp HASH
-XXX   &hml LG(LALT) PRCNT  &lbrc_hml LALT 0  &lbkt_hml LSHFT 0  &lpar_hml LCTRL 0  &kp PIPE                      &morph_sqt    &hmr LCTRL EQUAL  &hmr LSHFT PLUS  &hmr LALT MINUS  &hmr LG(LALT) EXCL  &kp SQT
-XXX   &hml LGUI SEMI       &kp DLLR          &kp AT             &kp COLON          &nds TILDE                    &morph_grave  &kp FSLH          &kp STAR         &kp BSLH         &hmrd LGUI CARET    XXX
+&e_grave  &hml LG(LALT) PRCNT  &lbrc_hml LALT 0  &lbkt_hml LSHFT 0  &lpar_hml LCTRL 0  &kp PIPE                    &morph_sqt    &hmr LCTRL EQUAL  &hmr LSHFT PLUS  &hmr LALT MINUS  &hmr LG(LALT) EXCL  &kp SQT
+&e_acute  &hml LGUI SEMI       &kp DLLR          &kp AT             &kp COLON          &nds TILDE                  &morph_grave  &kp FSLH          &kp STAR         &kp BSLH         &hmrd LGUI CARET    XXX
                                                                         ___        ___         ___          ___        ___               ___
 ___        ___       ___     ___     ___                                                   ___
             >;

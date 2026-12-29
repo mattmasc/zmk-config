@@ -56,6 +56,22 @@
 
     TAP_MACRO(mc_braces, &kp END &kp LBRC &kp RBRC &kp LEFT &kp ENTER)
 
+    e_grave: e_grave {
+        compatible = "zmk,behavior-macro";
+        #binding-cells = <0>;
+        wait-ms = <15>;
+        tap-ms = <15>;
+        bindings = <&macro_tap &kp GRAVE &kp E>;
+    };
+
+    e_acute: e_acute {
+        compatible = "zmk,behavior-macro";
+        #binding-cells = <0>;
+        wait-ms = <15>;
+        tap-ms = <15>;
+        bindings = <&macro_tap &kp SQT &kp E>;
+    };
+
     build_id: build_id {
         compatible = "zmk,behavior-macro";
         #binding-cells = <0>;
