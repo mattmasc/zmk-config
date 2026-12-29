@@ -357,7 +357,7 @@ layers:
   - Out USB
   - Out BLE
   - Out TOG
-  - ''
+  - Last Device
   - ''
   - {t: default, h: toggle}
   - {t: querty, h: toggle}
