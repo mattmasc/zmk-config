@@ -159,10 +159,11 @@ On **Media**, the **S T N C** positions move the pointer left, up, down, and
 right. **Q O U** are left, right, and middle click. The remaining media keys
 include volume, brightness, and playback controls.
 
-For **Turbo left-click**, hold **Space + Backspace** and tap **X** to toggle
-left-click repetition at five clicks per second. Clicking continues after you
-leave Media. Use the same chord again to stop. If Turbo is off, holding **X**
-for more than 200 ms repeats only until you release it.
+For **Turbo left-click**, hold **Enter** for Navigation and tap **left Magic**,
+or hold **Space + Backspace** for Media and tap **X**. Either shortcut toggles
+the same five-clicks-per-second repeat. Clicking continues after you leave the
+layer, and either shortcut stops it. If Turbo is off, holding the Turbo key for
+more than 200 ms repeats only until you release it.
 
 The **encoder** changes volume by default. Hold **Shift** or activate
 **Navigation** to use it for Page Up and Page Down.
