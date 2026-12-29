@@ -181,7 +181,7 @@ Hold **Repeat** for System and then tap one of these positions.
 | **R** / **A** | Turn external power on / off |
 | **L** / **/** | Switch to Default / QWERTY |
 | **W** | Type the firmware build ID |
-| **Backspace** | Enter the bootloader |
+| **V** | Enter the bootloader |
 
 Last Device starts with empty history after reboot. Use the output or profile
 keys to switch once, then use **System + B** to move between the two outputs.
@@ -219,8 +219,8 @@ source init_zmk.sh && build_duet
 ### Flash and verify
 
 1. Connect the Duet by USB, enter its bootloader, and copy `duet-zmk.uf2` to
-   the bootloader drive. On current firmware, **hold Repeat and tap Backspace**
-   to enter the bootloader.
+   the bootloader drive. **Hold Repeat and tap V** to enter the bootloader.
+   On firmware with the old binding, use **Repeat + Backspace** for this flash.
 2. After the keyboard restarts, open a text editor. **Hold Repeat and tap W**
    to type a build ID such as `c983ac448d990 zb4d1dcb74c1b`.
 3. Compare the first 12 characters after `c` with the `zmk-config` commit and
