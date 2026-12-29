@@ -62,6 +62,19 @@ acute accent.
 | Hold a home-row **Shift**, tap **Space** | Insert a period and space, then shift the next key |
 | Hold a home-row **Shift**, tap **Backspace** | Delete forward |
 
+### Numeric layout
+
+The Numeric layer puts `0` and `1` under the right index and middle fingers
+on the home row. These positions give two frequently typed digits easy access
+while you hold Space. The layer also keeps the groups `1 2 3`, `4 5 6`, and
+`7 8 9` together.
+
+Xah Lee’s published character-frequency chart combines source code from
+multiple programming languages and ranks `0` first and `1` second among the
+digits. The Keyboard Layout Optimizer’s published counts for 50 ActionScript
+repositories show the same ordering. These rankings describe source text,
+where the mix can vary by language and project. [Xah Lee’s original analysis](http://xahlee.info/comp/computer_language_char_distribution.html) · [Chart mirror](https://github.com/binarybottle/engram-2021/blob/aa317648267ea210828fbc87858dcc1ac964fcd7/data/computer_language_char_frequency.png) · [ActionScript digit counts](https://github.com/dariogoetz/keyboard_layout_optimizer/blob/4944b30e5f460212154d6635beb514b594472b19/ngrams/code_actionScript/1-grams.txt)
+
 ### Magic keys
 
 Tap **left Magic** or **right Magic** soon after a letter or punctuation key
