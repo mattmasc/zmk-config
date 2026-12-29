@@ -77,6 +77,13 @@ return to the previous output. Last Device remembers USB and individual
 Bluetooth profiles. Use the existing output or profile keys to switch once
 after boot, then use Last Device to go back and forth.
 
+### Turbo left click
+
+Hold **Space + Backspace** to activate Media, then tap the **X** position to
+start repeating left clicks every 200 ms. Clicking continues after you leave
+Media. Use the same chord again to stop. If Turbo is off, holding the **X**
+position for longer than 200 ms repeats only until you release it.
+
 ## Magic Macros
 Based on [the most common english n-grams](http://phrasesinenglish.org/explorec.html)
 

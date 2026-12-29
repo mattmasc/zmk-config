@@ -148,7 +148,7 @@ ___        ___       ___     ___     ___                                        
 
         media_layer {
 /*
-________|  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |                                  |  XXX  | LCLK  | RCLK  | MCLK  |  XXX  |________
+________|  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |                                  | Turbo | LCLK  | RCLK  | MCLK  |  XXX  |________
 |  XXX  | MS_L  | MS_U  | MS_D  | MS_R  |  XXX  |                                  |BRI_UP | MUTE  | VOL_DN| VOL_UP|  XXX  |  XXX  |
 |  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |________                  ________|BRI_DN | PLAY  |  PREV |  NEXT |  XXX  |  XXX  |
                                 |  ___  |  ___  |  ___  |                  |  ___  |  ___  |  ___  |
@@ -156,7 +156,7 @@ ________|  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |                               
 |  ___  |  ___  |  ___  |  ___  |  ___  |                                                          |  ___  |  ___  |  ___  |
 */
             bindings = <
-     XXX     XXX     XXX     XXX     XXX                    XXX           &mkp LCLK   &mkp RCLK     &mkp MCLK     XXX
+     XXX     XXX     XXX     XXX     XXX                    &turbo_lclk   &mkp LCLK   &mkp RCLK     &mkp MCLK     XXX
 XXX  U_MS_L  U_MS_U  U_MS_D  U_MS_R  XXX                    &kp C_BRI_UP  &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  XXX  XXX
 XXX  XXX     XXX     XXX     XXX     XXX                    &kp C_BRI_DN  &kp C_PP    &kp C_PREV    &kp C_NEXT    XXX  XXX
                            ___     ___     ___            ___   ___        ___

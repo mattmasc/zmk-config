@@ -3,6 +3,19 @@
 
 #include <dt-bindings/zmk/pointing.h>
 
+/ {
+    behaviors {
+        turbo_lclk: turbo_lclk {
+            compatible = "zmk,behavior-turbo-key";
+            #binding-cells = <0>;
+            bindings = <&mkp LCLK>;
+            wait-ms = <200>;
+            tap-ms = <20>;
+            toggle-term-ms = <200>;
+        };
+    };
+};
+
 &mmv {
   acceleration-exponent = <1>;      // 1
   time-to-max-speed-ms = <500>;    // 40

@@ -4,6 +4,7 @@ parse_config:
     '&mkp LCLK': LClick
     '&mkp RCLK': RClick
     '&mkp MCLK': MClick
+    '&turbo_lclk': Turbo LClick
 
     '&sys_reset': Reset
     '&bootloader': Boot
