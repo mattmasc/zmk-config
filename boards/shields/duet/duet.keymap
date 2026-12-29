@@ -166,7 +166,7 @@ ___        ___       ___     ___     ___                                        
 
         system_layer {
 /*
-________|  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |                                  |  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |________
+________|  XXX  |  XXX  |  XXX  |  XXX  |BuildID|                                  |  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |________
 | BT 4  | BT 3  | BT 2  | BT 1  | BT 0  |  XXX  |                                  |  XXX  | EP_ON |EP_OFF |  XXX  |  XXX  |  XXX  |
 |BT CLR |  XXX  |  USB  |  BLE  |  TOG  |  XXX  |________                  ________|  XXX  |  DEF  |QWERTY |  XXX  |  XXX  |  XXX  |
                                 |  ___  |  ___  |  ___  |                  |  ___  | BOOT  |  ___  |
@@ -174,7 +174,7 @@ ________|  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |                               
 |  ___  |  ___  |  ___  |  ___  |  ___  |                                                          |  ___  |  ___  |  ___  |
 */
             bindings = <
-              XXX           XXX           XXX           XXX           XXX                XXX  XXX                XXX                XXX  XXX
+              XXX           XXX           XXX           XXX           &build_id          XXX  XXX                XXX                XXX  XXX
 &bt BT_SEL 4  &bt BT_SEL 3  &bt BT_SEL 2  &bt BT_SEL 1  &bt BT_SEL 0  XXX                XXX  &ext_power EP_ON   &ext_power EP_OFF  XXX  XXX  XXX
 &bt BT_CLR    XXX           &out OUT_USB  &out OUT_BLE  &out OUT_TOG  XXX                XXX  &to DEF            &to QWERTY         XXX  XXX  XXX
                                           XXX           XXX           XXX                XXX  &bootloader        XXX

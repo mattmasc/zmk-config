@@ -56,6 +56,14 @@
 
     TAP_MACRO(mc_braces, &kp END &kp LBRC &kp RBRC &kp LEFT &kp ENTER)
 
+    build_id: build_id {
+        compatible = "zmk,behavior-macro";
+        #binding-cells = <0>;
+        wait-ms = <10>;
+        tap-ms = <10>;
+        bindings = <&macro_tap &kp N &kp O &kp SPACE &kp B &kp U &kp I &kp L &kp D &kp SPACE &kp I &kp D>;
+    };
+
     dynamic_macros {
         dynmacro: dynmacro {
             compatible = "zmk,behavior-dynamic-macro";

@@ -32,6 +32,18 @@ With West and a Zephyr 4.1 ARM toolchain installed, run:
 source init_zmk.sh && build_duet
 ```
 
+### Check the flashed build
+
+In a text editor, hold **Repeat** to activate the System layer and tap the **W**
+position on the default layer. The keyboard types a build ID such as
+`c983ac448d990 zb4d1dcb74c1b`. The `c` and `z` values show the first 12
+characters of the `zmk-config` and ZMK firmware commits, respectively. An
+asterisk after either value means that checkout had uncommitted changes when
+it was built.
+
+The `build_duet` command embeds the ID for both local and Docker builds.
+A direct West build without the generated overlay types `no build id`.
+
 ## Keymap
 
 `(|)` outputs () and puts cursor in the middle
