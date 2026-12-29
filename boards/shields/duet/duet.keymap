@@ -132,7 +132,7 @@ ___        ___       ___     ___     ___                                        
 /*
 ________|  F12  |  F7  |  F8  |  F9  | PS_BRK|                                  |  ESC  | REPEAT| BSPC  |  DEL  |  XXX  |________
 |  XXX  |  F11  |  F4  |  F5  |  F6  | PSCRN |                                  |  TAB  | LCTRL | LSHFT | LALT  |GUI-ALT|  XXX  |
-|  XXX  |  F10  |  F1  |  F2  |  F3  |  XXX  |________                  ________|  XXX  |  XXX  |  XXX  |  XXX  | LGUI  |  XXX  |
+|  XXX  |  F10  |  F1  |  F2  |  F3  |  XXX  |________                  ________|  Play | Record|  XXX  |  XXX  | LGUI  |  XXX  |
                                 |  ___  |  ___  |  ___  |                  |  ___  |  ___  |  ___  |
 
 |  ___  |  ___  |  ___  |  ___  |  ___  |                                                          |  ___  |  ___  |  ___  |
@@ -140,7 +140,7 @@ ________|  F12  |  F7  |  F8  |  F9  | PS_BRK|                                  
             bindings = <
      &kp F12  &kp F7  &kp F8  &kp F9  &kp PAUSE_BREAK                 &kp ESC  &key_repeat  &kp BSPC    &kp DEL    XXX
 XXX  &kp F11  &kp F4  &kp F5  &kp F6  &kp PSCRN                       &kp TAB  &kp LCTRL    &kp LSHFT   &kp LALT   &kp LG(LALT)  XXX
-XXX  &kp F10  &kp F1  &kp F2  &kp F3  XXX                             XXX        XXX            XXX          XXX           &kp LGUI      XXX
+XXX  &kp F10  &kp F1  &kp F2  &kp F3  XXX                             &dynmacro PLAY  &dynmacro RECORD  XXX  XXX  &kp LGUI  XXX
                                       ___     ___     ___        ___   ___       ___
 ___        ___       ___     ___     ___                                                   ___
             >;

@@ -71,12 +71,5 @@
             #binding-cells = <1>;
             wait-ms = <1>;
         };
-
-        td_dynmacro: td_dynmacro {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <TD_TAPPING_TERM>;
-            bindings = <&dynmacro PLAY>, <&dynmacro RECORD>, <XXX>;
-        };
     };
 };

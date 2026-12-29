@@ -13,6 +13,8 @@ parse_config:
     '&magicL': 🪄 L
     '&magicR': 🪄 R
     '&key_repeat': ⟳
+    '&dynmacro PLAY': Macro Play
+    '&dynmacro RECORD': Macro Record
 
     '&mc_selword': SelWord
     '&mc_selline': SelLine
