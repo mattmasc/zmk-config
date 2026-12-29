@@ -70,6 +70,13 @@ With Windows set to **US-International**, hold the **right Shift thumb key**
 to activate Symbol. Tap the **grave** position for `è` or the **left Magic**
 position directly below it for `é`.
 
+### Last Device
+
+Hold **Repeat** to activate the System layer and tap the **B** position to
+return to the previous output. Last Device remembers USB and individual
+Bluetooth profiles. Use the existing output or profile keys to switch once
+after boot, then use Last Device to go back and forth.
+
 ## Magic Macros
 Based on [the most common english n-grams](http://phrasesinenglish.org/explorec.html)
 
