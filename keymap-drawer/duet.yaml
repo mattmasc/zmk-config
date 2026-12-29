@@ -22,7 +22,7 @@ layers:
   - {t: A, h: Shift}
   - {t: E, h: Alt}
   - {t: I, h: Gui+Alt}
-  - ''''
+  - '''␣'
   - {t: 🪄 L, h: AltGr, s: '`␣'}
   - {t: Z, h: Gui}
   - K
@@ -210,7 +210,7 @@ layers:
   - {t: +, h: Shift}
   - {t: '-', h: Alt}
   - {t: '!', h: Gui+Alt}
-  - ''
+  - ''''
   - ''
   - {t: ;, h: Gui}
   - $
