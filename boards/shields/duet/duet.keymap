@@ -37,7 +37,7 @@
         default_layer {
 /*
 ________|   V   |   D   |   H   |   F   |   W   |                                  |   X   |   Q   |   O   |   U   |   J   |________
-|   `   |   S   |   T   |   N   |   C   |   G   |                                  |   .   |   R   |   A   |   E   |   I   |   '   |
+|   `   |   S   |   T   |   N   |   C   |   G   |                                  |   .   |   R   |   A   |   E   |   I   |  lit' |
 |magicL |   Z   |   K   |   M   |   P   |   B   |________                  ________|   ,   |   L   |   /   |   ;   |   Y   |magicR |
                                 |   -   | SPACE |  RET  |                  | REPEAT| BSPC  | LSHFT |
 
@@ -45,7 +45,7 @@ ________|   V   |   D   |   H   |   F   |   W   |                               
 */
             bindings = <
                    &kp V            &kp D        &kp H            &kp F          &kp W             &kp X         &kp Q            &kp O         &kp U        &kp J
-&kp GRAVE          &hml LG(LALT) S  &hml LALT T  &hml LSHFT N     &hml LCTRL C   &kp G             &kp DOT       &hmr LCTRL R     &hmr LSHFT A  &hmr LALT E  &hmr LG(LALT) I  &kp SQT
+&kp GRAVE          &hml LG(LALT) S  &hml LALT T  &hml LSHFT N     &hml LCTRL C   &kp G             &kp DOT       &hmr LCTRL R     &hmr LSHFT A  &hmr LALT E  &hmr LG(LALT) I  &nds SQT
 &mt_magicL RALT 0  &hml LGUI Z      &kp K        &kp M            &kp P          &kp B             &kp COMMA     &kp L            &kp FSLH      &kp SEMI     &hmr LGUI Y      &mt_magicR RALT 0
                                              &lt SYM MINUS    &lt_spc NUM 0  &lt NAV RET       &lt_repeat SYS 0  &lt_bspc FUNC 0  &lt_shift SYM 0
 &kp LEFT   &kp DOWN     &kp UP       &kp RIGHT     XXX                                                           XXX
@@ -113,7 +113,7 @@ ___        ___       ___     ___     ___                                        
         symbol_layer {
 /*
 ________|   ?   |   }   |   ]   |   )   |   &   |                                  |   "   |   _   |   <   |   >   |   #   |________
-|  XXX  |   %   |   {   |   [   |   (   |   |   |                                  |   '   |   =   |   +   |   -   |   !   |  XXX  |
+|  XXX  |   %   |   {   |   [   |   (   |   |   |                                  |   '   |   =   |   +   |   -   |   !   | acute |
 |  XXX  |   ;   |   $   |   @   |   :   |   ~   |________                  ________|   `   |   /   |   *   |   \   |   ^   |  XXX  |
                                 |  ___  |  ___  |  ___  |                  |  ___  |  ___  |  ___  |
 
@@ -121,7 +121,7 @@ ________|   ?   |   }   |   ]   |   )   |   &   |                               
 */
             bindings = <
       &kp QMARK            &kp RBRC          &kp RBKT           &kp RPAR           &kp AMPS                      &morph_dqt    &kp UNDER         &morph_lt        &kp GT           &kp HASH
-XXX   &hml LG(LALT) PRCNT  &lbrc_hml LALT 0  &lbkt_hml LSHFT 0  &lpar_hml LCTRL 0  &kp PIPE                      &morph_sqt    &hmr LCTRL EQUAL  &hmr LSHFT PLUS  &hmr LALT MINUS  &hmr LG(LALT) EXCL  XXX
+XXX   &hml LG(LALT) PRCNT  &lbrc_hml LALT 0  &lbkt_hml LSHFT 0  &lpar_hml LCTRL 0  &kp PIPE                      &morph_sqt    &hmr LCTRL EQUAL  &hmr LSHFT PLUS  &hmr LALT MINUS  &hmr LG(LALT) EXCL  &kp SQT
 XXX   &hml LGUI SEMI       &kp DLLR          &kp AT             &kp COLON          &nds TILDE                    &morph_grave  &kp FSLH          &kp STAR         &kp BSLH         &hmrd LGUI CARET    XXX
                                                                         ___        ___         ___          ___        ___               ___
 ___        ___       ___     ___     ___                                                   ___
