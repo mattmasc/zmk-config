@@ -1,91 +1,79 @@
-# zmk-config
+# Duet ZMK keymap
 
-zmk-config for [duet](https://github.com/zzeneg/duet).
+A [Duet](https://github.com/zzeneg/duet) layout for English and Italian typing,
+coding, and Windows shortcuts. Set the Windows keyboard layout to
+**United States-International** for accents and literal quotes.
 
-## Build
+[Layers](#thumb-keys-and-layers) · [Typing](#typing) ·
+[Editing and coding](#editing-and-coding) · [Mouse and media](#mouse-and-media) ·
+[USB and Bluetooth](#usb-and-bluetooth) · [Build and flash](#build-and-flash)
 
-The West manifest follows the `development` branch of [mattmasc/zmk](https://github.com/mattmasc/zmk/tree/development).
-Run either build method from the root of your `zmk-config` checkout on the `development` branch.
-Both methods write the nice!nano v2 firmware to `build/artifacts/duet-zmk.uf2`.
+![Duet keymap diagram showing the base and alternate layers](keymap-drawer/duet.svg)
 
-### Docker
+## Thumb keys and layers
 
-The Docker image includes West and the Zephyr ARM toolchain. With Docker running, use Bash to run:
+Letter and punctuation names in shortcuts refer to **physical positions on
+the Default layer**. For example, **hold Repeat, tap B** means the same two
+physical keys even when QWERTY is active.
 
-```bash
-docker run --rm \
-  --user "$(id -u):$(id -g)" \
-  --volume "$PWD:/work" \
-  --workdir /work \
-  zmkfirmware/zmk-build-arm:stable \
-  bash -c 'source init_zmk.sh && build_duet'
-```
+| Thumb key | Tap | Hold |
+| --- | --- | --- |
+| Minus | `-` | **Symbol** for punctuation and accents |
+| Space | Space | **Numeric** for digits and arithmetic |
+| Enter | Enter | **Navigation** for arrows, paging, editing, and mouse buttons |
+| Repeat | Repeat the last key | **System** for host selection, layout switching, and firmware controls |
+| Backspace | Backspace | **Function** for F-keys and Dynamic Macros |
+| Right Shift | Shift the next key | **Symbol** for punctuation and accents |
 
-The first run downloads the firmware dependencies into `build/workspace`.
-Later builds reuse that workspace and fetch updates to the firmware branch.
+Hold **Space + Backspace** together to activate **Media**. Use **System + /**
+to switch to QWERTY and **System + L** to return to Default. Both layouts
+share the same thumb keys and other layers.
 
-### Local toolchain
+The home-row modifier keys tap their letters and act as modifiers when held.
+On Default, **C/R** are Ctrl, **N/A** are Shift, **T/E** are Alt, and **S/I**
+are Windows+Alt. **Z/Y** hold the Windows key. For a modifier shortcut, prefer
+the modifier on the opposite hand from the key you want to press.
 
-With West and a Zephyr 4.1 ARM toolchain installed, run:
+## Typing
 
-```bash
-source init_zmk.sh && build_duet
-```
+### Accents and literal punctuation
 
-### Check the flashed build
+| To type | Gesture with US-International |
+| --- | --- |
+| `è` | Hold **right Shift** for Symbol and tap the **grave** position |
+| `é` | Hold **right Shift** for Symbol and tap **left Magic**, directly below grave |
+| `à è ì ò ù` | Tap the base **grave** key, then the vowel |
+| `á é í ó ú` | Hold Symbol and tap the base **apostrophe** position, then release Symbol and type the vowel |
+| Literal apostrophe | Tap the base **apostrophe** key |
+| Literal backtick | Hold Symbol and tap the **comma** position |
 
-In a text editor, hold **Repeat** to activate the System layer and tap the **W**
-position on the default layer. The keyboard types a build ID such as
-`c983ac448d990 zb4d1dcb74c1b`. The `c` and `z` values show the first 12
-characters of the `zmk-config` and ZMK firmware commits, respectively. An
-asterisk after either value means that checkout had uncommitted changes when
-it was built.
+The base apostrophe sends the quote and completes the dead key so you can type
+contractions and code. The apostrophe at the same position on Symbol starts an
+acute accent.
 
-The `build_duet` command embeds the ID for both local and Docker builds.
-A direct West build without the generated overlay types `no build id`.
+### Repeat, Caps Word, and Numword
 
-## Keymap
+| Gesture | Result |
+| --- | --- |
+| Tap **Repeat** | Repeat the last key |
+| Hold a home-row **Shift**, tap **Repeat** | **Numword** keeps Numeric active for a run of digits. Decimal separators, minus, slash, equals, and editing keys such as Backspace can keep it active. Enter or Space ends it. |
+| Hold **Ctrl**, tap the **right Shift thumb key** | **Caps Word** capitalizes letters until a word break. Digits, underscore, hyphen, Backspace, and Delete keep it active. |
+| Hold a home-row **Shift**, tap the **right Shift thumb key** | Toggle Caps Lock |
+| Hold a home-row **Shift**, tap **Space** | Insert a period and space, then shift the next key |
+| Hold a home-row **Shift**, tap **Backspace** | Delete forward |
 
-`(|)` outputs () and puts cursor in the middle
+### Magic keys
 
-`(⏎)` outputs (), puts cursor in the middle and sends ⏎
+Tap **left Magic** or **right Magic** soon after a letter or punctuation key
+to append a suffix based on the last key typed. For example,
+`g` → **right Magic** → **left Magic** produces `g` + `overn` + `ment`,
+or `government`. Hold either Magic key for Right Alt. **Ctrl + tap left
+Magic** types a literal backtick, and **Ctrl + tap right Magic** types a
+literal apostrophe. The suffixes draw on common English letter sequences.
+[English n-gram reference](http://phrasesinenglish.org/explorec.html)
 
-![](./keymap-drawer/duet.svg)
-
-SVG generated by [keymap-drawer](https://github.com/caksoylar/keymap-drawer)
-
-### Dynamic Macros
-
-1. Hold **Backspace** to activate the Function layer and tap the **L**
-   position to start recording. Release **Backspace** and type the sequence.
-2. Hold **Backspace** and tap the **L** position again to stop recording.
-3. Hold **Backspace** and tap the **comma** position to play the recording.
-
-Keystrokes reach the host while recording. A new recording replaces the
-previous one, and rebooting the keyboard clears it.
-
-### Italian accents
-
-With Windows set to **US-International**, hold the **right Shift thumb key**
-to activate Symbol. Tap the **grave** position for `è` or the **left Magic**
-position directly below it for `é`.
-
-### Last Device
-
-Hold **Repeat** to activate the System layer and tap the **B** position to
-return to the previous output. Last Device remembers USB and individual
-Bluetooth profiles. Use the existing output or profile keys to switch once
-after boot, then use Last Device to go back and forth.
-
-### Turbo left click
-
-Hold **Space + Backspace** to activate Media, then tap the **X** position to
-start repeating left clicks every 200 ms. Clicking continues after you leave
-Media. Use the same chord again to stop. If Turbo is off, holding the **X**
-position for longer than 200 ms repeats only until you release it.
-
-## Magic Macros
-Based on [the most common english n-grams](http://phrasesinenglish.org/explorec.html)
+<details>
+<summary>Magic suffix reference (␣ means space)</summary>
 
 | Key | 🪄 L   | 🪄 R    |
 |-----|--------|---------|
@@ -120,11 +108,124 @@ Based on [the most common english n-grams](http://phrasesinenglish.org/explorec.
 | ,   | ␣and␣  | ␣but␣   |
 | #   | define | include |
 
-last macro output key can be used to start a new macro, this means macros can be concatenated
+</details>
 
-e.g. 
+## Editing and coding
 
-`g` `🪄 R` `🪄 L` outputs g[overn][ment] => government
+Hold **Enter** for Navigation. The top-left row is **Undo, Cut, Copy, Paste,
+Redo** from left to right. On the right, the home-row **R A E I** positions
+are **Left, Down, Up, Right**. The **L**, **slash**, **semicolon**, and **Y**
+positions below are **Home**, **Page Down**, **Page Up**, and **End**. The
+left side also provides modifiers and mouse buttons.
 
-`q` `🪄 L` `🪄 L` outputs q[uest][ions] => questions 
+### Base-layer combos
 
+Press both keys in a pair together. The same physical pairs work in Default
+and QWERTY.
+
+| Left-hand pair | Action | Right-hand pair | Action |
+| --- | --- | --- | --- |
+| **W + G** | Tab | **X + period** | Escape |
+| **F + C** | `(` | **Q + R** | `<` |
+| **H + N** | `[` | **O + A** | `@` |
+| **D + T** | `{` | **U + E** | `%` |
+| **G + B** | Select word | **period + comma** | Select line |
+| **C + P** | `#` | **R + L** | `&` |
+| **N + M** | Backslash | **A + /** | `!` |
+| **T + K** | `*` | **E + ;** | `$` |
+
+For the opening delimiter combos and their Symbol-layer counterparts,
+**Shift** inserts both delimiters with the cursor between them. **Ctrl**
+inserts a multiline pair. For example, **Shift + F + C** inserts `()`
+and leaves the cursor inside.
+
+For a brace block at the end of the current line, hold **Ctrl** and tap
+**Repeat** to activate Leader. Release Ctrl, then type **K**, **N** in
+sequence. Leader matches the emitted letters, including in QWERTY.
+
+### Dynamic Macros
+
+1. Hold **Backspace** for Function and tap **L** to start recording. Release
+   Backspace, then type the sequence.
+2. Hold **Backspace** and tap **L** again to stop.
+3. Hold **Backspace** and tap **comma** to play it back.
+
+Keystrokes reach the host during recording. A new recording replaces the old
+one, and rebooting clears it.
+
+## Mouse and media
+
+On **Media**, the **S T N C** positions move the pointer left, up, down, and
+right. **Q O U** are left, right, and middle click. The remaining media keys
+include volume, brightness, and playback controls.
+
+For **Turbo left-click**, hold **Space + Backspace** and tap **X** to toggle
+left-click repetition at five clicks per second. Clicking continues after you
+leave Media. Use the same chord again to stop. If Turbo is off, holding **X**
+for more than 200 ms repeats only until you release it.
+
+The **encoder** changes volume by default. Hold **Shift** or activate
+**Navigation** to use it for Page Up and Page Down.
+
+## USB and Bluetooth
+
+Hold **Repeat** for System and then tap one of these positions.
+
+| Default position | Action |
+| --- | --- |
+| **K** / **M** | Prefer USB / Bluetooth |
+| **P** | Toggle between USB and Bluetooth |
+| **C**, **N**, **T**, **S**, **grave** | Select Bluetooth profiles 0 through 4, respectively |
+| **left Magic** | Clear the selected Bluetooth pairing |
+| **B** | **Last Device** returns to the previous USB output or Bluetooth profile |
+| **R** / **A** | Turn external power on / off |
+| **L** / **/** | Switch to Default / QWERTY |
+| **W** | Type the firmware build ID |
+| **Backspace** | Enter the bootloader |
+
+Last Device starts with empty history after reboot. Use the output or profile
+keys to switch once, then use **System + B** to move between the two outputs.
+
+## Build and flash
+
+The West manifest follows the `development` branch of the ZMK firmware fork.
+Run either method from the root of your `zmk-config` checkout. Both write the
+nice!nano v2 firmware to `build/artifacts/duet-zmk.uf2`. [Firmware fork](https://github.com/mattmasc/zmk/tree/development)
+
+### Docker
+
+Run in Bash with Docker running. The image includes West and the ARM toolchain.
+
+```bash
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --volume "$PWD:/work" \
+  --workdir /work \
+  zmkfirmware/zmk-build-arm:stable \
+  bash -c 'source init_zmk.sh && build_duet'
+```
+
+The first run downloads firmware dependencies into `build/workspace`.
+Later runs reuse that workspace and fetch firmware branch updates.
+
+### Local toolchain
+
+With West and a Zephyr 4.1 ARM toolchain installed, run the same build function.
+
+```bash
+source init_zmk.sh && build_duet
+```
+
+### Flash and verify
+
+1. Connect the Duet by USB, enter its bootloader, and copy `duet-zmk.uf2` to
+   the bootloader drive. On current firmware, **hold Repeat and tap Backspace**
+   to enter the bootloader.
+2. After the keyboard restarts, open a text editor. **Hold Repeat and tap W**
+   to type a build ID such as `c983ac448d990 zb4d1dcb74c1b`.
+3. Compare the first 12 characters after `c` with the `zmk-config` commit and
+   the first 12 after `z` with the firmware commit. An asterisk marks a checkout
+   that had uncommitted changes at build time.
+
+The `build_duet` function embeds the ID. A direct West build without its
+generated overlay types `no build id`.
