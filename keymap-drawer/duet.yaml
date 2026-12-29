@@ -330,7 +330,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   system:
-  - ''
+  - Boot
   - ''
   - ''
   - ''
@@ -368,7 +368,7 @@ layers:
   - ''
   - ''
   - {type: held}
-  - Boot
+  - ''
   - ''
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
