@@ -1,6 +1,6 @@
 layout: {zmk_keyboard: duet}
 layers:
-  default:
+  Default:
   - V
   - D
   - H
@@ -11,8 +11,10 @@ layers:
   - O
   - U
   - J
-  - '`'
-  - {t: S, h: Gui+Alt}
+  - 'Grave
+
+    Accent'
+  - {t: S, h: Win+Alt}
   - {t: T, h: Alt}
   - {t: N, h: Shift}
   - {t: C, h: Ctrl}
@@ -21,10 +23,10 @@ layers:
   - {t: R, h: Ctrl}
   - {t: A, h: Shift}
   - {t: E, h: Alt}
-  - {t: I, h: Gui+Alt}
+  - {t: I, h: Win+Alt}
   - '''␣'
-  - {t: 🪄 L, h: AltGr, s: '`␣'}
-  - {t: Z, h: Gui}
+  - {t: Magic L, h: AltGr, s: '`␣'}
+  - {t: Z, h: Win}
   - K
   - M
   - P
@@ -33,21 +35,21 @@ layers:
   - L
   - /
   - ;
-  - {t: Y, h: Gui}
-  - {t: 🪄 R, h: AltGr, s: '''␣'}
-  - {t: '-', h: symbol}
-  - {t: ␣, h: numeric, s: .␣↑}
-  - {t: ⏎, h: navigation}
-  - {t: ⟳, h: system, s: Leader}
-  - {t: ⌫, h: function, s: ⌦}
-  - {t: Shift, h: symbol, s: Caps Word}
-  - ⬅️
-  - ⬇️
-  - ⬆️
-  - ➡️
+  - {t: Y, h: Win}
+  - {t: Magic R, h: AltGr, s: '''␣'}
+  - {t: '-', h: Symbol}
+  - {t: Space, h: Numeric, s: .␣↑}
+  - {t: Enter, h: Navigation}
+  - {t: Repeat, h: System, s: Leader}
+  - {t: Bksp, h: Function, s: Delete}
+  - {t: Shift, h: Symbol, s: Caps Word}
+  - ←
+  - ↓
+  - ↑
+  - →
   - ''
   - ''
-  querty:
+  QWERTY:
   - Q
   - W
   - E
@@ -59,7 +61,7 @@ layers:
   - O
   - P
   - {t: ▽, type: trans}
-  - {t: A, h: Gui+Alt}
+  - {t: A, h: Win+Alt}
   - {t: S, h: Alt}
   - {t: D, h: Shift}
   - {t: F, h: Ctrl}
@@ -68,10 +70,10 @@ layers:
   - {t: J, h: Ctrl}
   - {t: K, h: Shift}
   - {t: L, h: Alt}
-  - {t: ;, h: Gui+Alt}
+  - {t: ;, h: Win+Alt}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: Z, h: Gui}
+  - {t: Z, h: Win}
   - X
   - C
   - V
@@ -80,7 +82,7 @@ layers:
   - M
   - ','
   - .
-  - {t: /, h: Gui}
+  - {t: /, h: Win}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -94,7 +96,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  navigation:
+  Navigation:
   - Undo
   - Cut
   - Copy
@@ -106,24 +108,32 @@ layers:
   - K
   - L
   - ''
-  - Gui+Alt
+  - Win+Alt
   - Alt
   - Shift
   - Ctrl
-  - '&mkp MB4'
-  - APP
-  - ⬅️
-  - ⬇️
-  - ⬆️
-  - ➡️
+  - Mouse 4
+  - Menu
+  - ←
+  - ↓
+  - ↑
+  - →
   - ''
-  - Turbo LClick
-  - Gui
-  - MClick
-  - LClick
-  - RClick
-  - '&mkp MB5'
-  - SLCK
+  - 'Turbo
+
+    Click'
+  - Win
+  - 'Middle
+
+    Click'
+  - 'Left
+
+    Click'
+  - 'Right
+
+    Click'
+  - Mouse 5
+  - Scroll Lock
   - Home
   - Page Down
   - Page Up
@@ -141,11 +151,11 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  numeric:
+  Numeric:
   - ''
   - ''
-  - ␣
-  - ⏎
+  - Space
+  - Enter
   - Esc
   - '='
   - '4'
@@ -153,11 +163,11 @@ layers:
   - '6'
   - '-'
   - ''
-  - Gui+Alt
+  - Win+Alt
   - Alt
   - Shift
   - Ctrl
-  - ↹
+  - Tab
   - .
   - '0'
   - '1'
@@ -165,7 +175,7 @@ layers:
   - '3'
   - '*'
   - ''
-  - Gui
+  - Win
   - ''
   - ''
   - ''
@@ -188,7 +198,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  symbol:
+  Symbol:
   - '?'
   - '}'
   - ']'
@@ -200,7 +210,7 @@ layers:
   - '>'
   - '#'
   - è
-  - {t: '%', h: Gui+Alt}
+  - {t: '%', h: Win+Alt}
   - {t: '{', h: Alt, s: '{⏎}'}
   - {t: '[', h: Shift, s: '[⏎]'}
   - {t: (, h: Ctrl, s: (⏎)}
@@ -209,19 +219,21 @@ layers:
   - {t: '=', h: Ctrl}
   - {t: +, h: Shift}
   - {t: '-', h: Alt}
-  - {t: '!', h: Gui+Alt}
-  - ''''
+  - {t: '!', h: Win+Alt}
+  - 'Acute
+
+    Accent'
   - é
-  - {t: ;, h: Gui}
+  - {t: ;, h: Win}
   - $
   - '@'
   - ':'
-  - '&nds TILDE'
+  - ~␣
   - {t: '`␣', s: '`⏎`'}
   - /
   - '*'
   - \
-  - {t: ^␣, h: Gui}
+  - {t: ^␣, h: Win}
   - ''
   - {type: held}
   - {t: ▽, type: trans}
@@ -235,16 +247,16 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  function:
+  Function:
   - F12
   - F7
   - F8
   - F9
   - Pause Break
   - Esc
-  - ⟳
-  - ⌫
-  - ⌦
+  - Repeat
+  - Bksp
+  - Delete
   - ''
   - ''
   - F11
@@ -252,11 +264,11 @@ layers:
   - F5
   - F6
   - Print Scrn
-  - ↹
+  - Tab
   - Ctrl
   - Shift
   - Alt
-  - Gui+Alt
+  - Win+Alt
   - ''
   - ''
   - F10
@@ -268,7 +280,7 @@ layers:
   - Macro Record
   - ''
   - ''
-  - Gui
+  - Win
   - ''
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -282,25 +294,41 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  media:
+  Media:
   - ''
   - ''
   - ''
   - ''
   - ''
-  - Turbo LClick
-  - LClick
-  - RClick
-  - MClick
+  - 'Turbo
+
+    Click'
+  - 'Left
+
+    Click'
+  - 'Right
+
+    Click'
+  - 'Middle
+
+    Click'
   - ''
   - ''
-  - '&mmv MOVE_LEFT'
-  - '&mmv MOVE_UP'
-  - '&mmv MOVE_DOWN'
-  - '&mmv MOVE_RIGHT'
+  - 'Mouse
+
+    ←'
+  - 'Mouse
+
+    ↑'
+  - 'Mouse
+
+    ↓'
+  - 'Mouse
+
+    →'
   - ''
-  - BRI UP
-  - MUTE
+  - Bright Up
+  - Mute
   - Vol Down
   - Vol Up
   - ''
@@ -311,10 +339,12 @@ layers:
   - ''
   - ''
   - ''
-  - BRI DN
-  - ⏯️
-  - ⏮️
-  - ⏭️
+  - Bright Down
+  - 'Play
+
+    Pause'
+  - Prev Track
+  - Next Track
   - ''
   - ''
   - {t: ▽, type: trans}
@@ -329,38 +359,42 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  system:
-  - Boot
+  System:
+  - USB Boot
   - ''
   - ''
   - ''
-  - '&build_id'
+  - Build ID
   - ''
   - ''
   - ''
   - ''
   - ''
-  - BT 5
   - BT 4
   - BT 3
   - BT 2
   - BT 1
+  - BT 0
   - ''
   - ''
-  - n!v on
-  - n!v off
+  - 'Ext
+
+    On'
+  - 'Ext
+
+    Off'
   - ''
   - ''
   - ''
-  - BT clear
+  - Clear BT
   - ''
-  - Out USB
-  - Out BLE
-  - Out TOG
+  - Prefer USB
+  - Prefer BT
+  - USB/BT
   - Last Device
   - ''
-  - {t: default, h: toggle}
-  - {t: querty, h: toggle}
+  - Default
+  - QWERTY
   - ''
   - ''
   - ''
@@ -378,50 +412,50 @@ layers:
   - {t: ▽, type: trans}
 combos:
 - p: [4, 15]
-  k: ↹
-  l: [default, querty]
+  k: Tab
+  l: [Default, QWERTY]
 - p: [3, 14]
   k: {t: (, s: (⏎)}
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [2, 13]
   k: {t: '[', s: '[⏎]'}
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [1, 12]
   k: {t: '{', s: '{⏎}'}
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [15, 27]
-  k: SelWord
-  l: [default, querty]
+  k: Select Word
+  l: [Default, QWERTY]
 - p: [14, 26]
   k: '#'
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [13, 25]
   k: \
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [12, 24]
   k: '*'
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [5, 16]
   k: Esc
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [6, 17]
   k: {t: <, s: <⏎>}
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [7, 18]
   k: '@'
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [8, 19]
   k: '%'
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [16, 28]
-  k: SelLine
-  l: [default, querty]
+  k: Select Line
+  l: [Default, QWERTY]
 - p: [17, 29]
   k: '&'
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [18, 30]
   k: '!'
-  l: [default, querty]
+  l: [Default, QWERTY]
 - p: [19, 31]
   k: $
-  l: [default, querty]
+  l: [Default, QWERTY]
