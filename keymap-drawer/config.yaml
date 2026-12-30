@@ -1,27 +1,54 @@
 # configuration for https://github.com/caksoylar/keymap-drawer
+draw_config:
+  dark_mode: auto
+  append_colon_to_layer_header: false
+  separate_combo_diagrams: true
+  combo_diagrams_scale: 3
+  small_pad: 3
+  svg_extra_style: |
+    svg.keymap {
+      font-family: system-ui, 'Segoe UI', 'DejaVu Sans', sans-serif;
+      font-size: 13px;
+    }
+    text.label {
+      font-size: 16px;
+    }
+
 parse_config:
+  modifier_fn_map:
+    left_gui: Win
+    right_gui: Win
   raw_binding_map:
-    '&mkp LCLK': LClick
-    '&mkp RCLK': RClick
-    '&mkp MCLK': MClick
-    '&turbo_lclk': Turbo LClick
+    '&mkp LCLK': "Left\nClick"
+    '&mkp RCLK': "Right\nClick"
+    '&mkp MCLK': "Middle\nClick"
+    '&mkp MB4': Mouse 4
+    '&mkp MB5': Mouse 5
+    '&mmv MOVE_LEFT': "Mouse\n←"
+    '&mmv MOVE_UP': "Mouse\n↑"
+    '&mmv MOVE_DOWN': "Mouse\n↓"
+    '&mmv MOVE_RIGHT': "Mouse\n→"
+    '&turbo_lclk': "Turbo\nClick"
 
     '&sys_reset': Reset
-    '&bootloader': Boot
+    '&bootloader': USB Boot
+    '&build_id': Build ID
     '&last_dev': Last Device
     '&caps_word': Caps Word
     '&leader': Leader
     '&num_word': Num Word
-    '&magicL': 🪄 L
-    '&magicR': 🪄 R
-    '&key_repeat': ⟳
+    '&magicL': Magic L
+    '&magicR': Magic R
+    '&key_repeat': Repeat
     '&dynmacro PLAY': Macro Play
     '&dynmacro RECORD': Macro Record
     '&e_grave': è
     '&e_acute': é
+    '&kp GRAVE': "Grave\nAccent"
+    '&kp SQT': "Acute\nAccent"
 
-    '&mc_selword': SelWord
-    '&mc_selline': SelLine
+    '&mc_selword': Select Word
+    '&mc_selline': Select Line
     '&mc_lpar_pair': '(|)'
     '&mc_lpar_open': '(⏎)'
     '&mc_lbkt_pair': '[|]'
@@ -42,6 +69,7 @@ parse_config:
     '&nds DQT': '"␣'
     '&nds SQT': "'␣"
     '&nds CARET': '^␣'
+    '&nds TILDE': '~␣'
 
     '&mc_cut': Cut
     '&mc_copy': Copy
@@ -67,19 +95,22 @@ parse_config:
     '&kp LA(UP)': Alt↑
     '&kp LA(DOWN)': Alt↓
 
-    '&out OUT_USB': Out USB
-    '&out OUT_BLE': Out BLE
-    '&out OUT_TOG': Out TOG
-    
-    '&ext_power EP_OFF': n!v off
-    '&ext_power EP_ON': n!v on
+    '&out OUT_USB': Prefer USB
+    '&out OUT_BLE': Prefer BT
+    '&out OUT_TOG': USB/BT
 
-    '&bt BT_SEL 0': BT 1
-    '&bt BT_SEL 1': BT 2
-    '&bt BT_SEL 2': BT 3
-    '&bt BT_SEL 3': BT 4
-    '&bt BT_SEL 4': BT 5
-    '&bt BT_CLR': BT clear
+    '&ext_power EP_OFF': "Ext\nOff"
+    '&ext_power EP_ON': "Ext\nOn"
+
+    '&to DEF': Default
+    '&to QWERTY': QWERTY
+
+    '&bt BT_SEL 0': BT 0
+    '&bt BT_SEL 1': BT 1
+    '&bt BT_SEL 2': BT 2
+    '&bt BT_SEL 3': BT 3
+    '&bt BT_SEL 4': BT 4
+    '&bt BT_CLR': Clear BT
 
   zmk_combos:
     num_word: {align: top}
@@ -98,35 +129,40 @@ parse_config:
     RCTRL: Ctrl
     LALT: Alt
     RALT: AltGr
-    LGUI: Gui
-    RGUI: Gui
+    LGUI: Win
+    RGUI: Win
     LSHFT: Shift
     RSHFT: Shift
     ESC: Esc
-    SPACE: ␣
-    BSPC: ⌫
-    RET: ⏎
-    ENTER: ⏎
-    TAB: ↹
-    DEL: ⌦
+    SPACE: Space
+    BSPC: Bksp
+    RET: Enter
+    ENTER: Enter
+    TAB: Tab
+    DEL: Delete
 
     PG_UP: Page Up
     PG_DN: Page Down
     INS: Insert
     HOME: Home
     END: End
+    K_APP: Menu
+    SLCK: Scroll Lock
     CAPS: Caps Lock
     PSCRN: Print Scrn
     PAUSE_BREAK: Pause Break
 
-    UP: ⬆️
-    DOWN: ⬇️
-    LEFT: ⬅️
-    RIGHT: ➡️
+    UP: ↑
+    DOWN: ↓
+    LEFT: ←
+    RIGHT: →
 
-    C_PP: ⏯️
-    C_NEXT: ⏭️
-    C_PREV: ⏮️
+    C_PP: "Play\nPause"
+    C_NEXT: Next Track
+    C_PREV: Prev Track
+    C_MUTE: Mute
+    C_BRI_UP: Bright Up
+    C_BRI_DN: Bright Down
 
     # defaults
     AMPERSAND: '&'

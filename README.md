@@ -10,6 +10,10 @@ coding, and Windows shortcuts. Set the Windows keyboard layout to
 
 ![Duet keymap diagram showing the base and alternate layers](keymap-drawer/duet.svg)
 
+Shaded thumb keys show how to activate a layer. `▽` uses the binding from the
+layer underneath. The combo diagrams at the bottom highlight which keys to
+press together on Default and QWERTY.
+
 ## Thumb keys and layers
 
 Letter and punctuation names in shortcuts refer to **physical positions on
