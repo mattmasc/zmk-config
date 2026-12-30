@@ -1,7 +1,40 @@
-#name: Build ZMK
-#
-#on: [push, pull_request, workflow_dispatch]
-#
-#jobs:
-#  build:
-#    uses: urob/zmk/.github/workflows/build-user-config.yml@build-with-submodules
+name: Build Duet firmware
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [development, main]
+    paths:
+      - '.github/workflows/build.yml'
+      - 'boards/**'
+      - 'config/**'
+      - 'scripts/**'
+      - 'zephyr/**'
+      - 'init_zmk.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build Duet for nice!nano v2
+        run: |
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --volume "$PWD:/work" \
+            --workdir /work \
+            zmkfirmware/zmk-build-arm:stable \
+            bash -c 'source init_zmk.sh && build_duet'
+          test -s build/artifacts/duet-zmk.uf2
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duet-firmware
+          path: build/artifacts/duet-zmk.uf2
+          if-no-files-found: error

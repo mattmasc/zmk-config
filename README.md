@@ -202,11 +202,19 @@ keys to switch once, then use **System + B** to move between the two outputs.
 
 ## Build and flash
 
+### Download from GitHub
+
+Sign in to GitHub and open [Build Duet firmware](https://github.com/mattmasc/zmk-config/actions/workflows/build.yml?query=branch%3Adevelopment+is%3Asuccess).
+Choose a successful run for the revision you want. Under **Artifacts**, download
+**duet-firmware** and unzip it to get `duet-zmk.uf2` for nice!nano v2.
+
+### Build locally
+
 The West manifest follows the `development` branch of the ZMK firmware fork.
 Run either method from the root of your `zmk-config` checkout. Both write the
 nice!nano v2 firmware to `build/artifacts/duet-zmk.uf2`. [Firmware fork](https://github.com/mattmasc/zmk/tree/development)
 
-### Docker
+#### Docker
 
 Run in Bash with Docker running. The image includes West and the ARM toolchain.
 
@@ -222,7 +230,7 @@ docker run --rm \
 The first run downloads firmware dependencies into `build/workspace`.
 Later runs reuse that workspace and fetch firmware branch updates.
 
-### Local toolchain
+#### Local toolchain
 
 With West and a Zephyr 4.1 ARM toolchain installed, run the same build function.
 
