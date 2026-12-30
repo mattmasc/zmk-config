@@ -1,13 +1,186 @@
+// Start text after the sequence keys are up, even when output repeats a key.
+// US-International dead keys need Space to emit literal punctuation.
+#define TYPE_SEQ(id, taps) \
+    id: id { \
+        compatible = "zmk,behavior-macro"; \
+        #binding-cells = <0>; \
+        bindings = <&macro_pause_for_release &macro_tap_time 8 &macro_wait_time 8 &macro_tap taps>; \
+    };
+#define ALT_CODE(a,b,c) &macro_press &kp LALT &macro_tap &kp KP_N0 &kp a &kp b &kp c &macro_release &kp LALT &macro_tap
+
 / {
+    TYPE_SEQ(ld_a, &kp SPACE &kp EQUAL &kp GT &kp SPACE)
+    TYPE_SEQ(ld_i, &kp DOLLAR &kp DQT &kp SPACE &kp DQT &kp SPACE &kp LEFT)
+    TYPE_SEQ(ld_n, &kp SPACE &kp QMARK &kp QMARK &kp SPACE)
+    TYPE_SEQ(ld_q, &kp QMARK &kp DOT)
+    TYPE_SEQ(ld_v, &kp AT &kp DQT &kp SPACE &kp DQT &kp SPACE &kp LEFT)
+    TYPE_SEQ(ld_r, &kp DQT &kp SPACE &kp DQT &kp SPACE &kp DQT &kp SPACE &kp DQT &kp SPACE &kp DQT &kp SPACE &kp DQT &kp SPACE &kp LEFT &kp LEFT &kp LEFT)
+    TYPE_SEQ(ld_ca, &kp A &kp S &kp Y &kp N &kp C &kp SPACE &kp LS(T) &kp A &kp S &kp K &kp SPACE)
+    TYPE_SEQ(ld_cc, &kp LS(C) &kp A &kp N &kp C &kp E &kp L &kp L &kp A &kp T &kp I &kp O &kp N &kp LS(T) &kp O &kp K &kp E &kp N &kp SPACE &kp C &kp A &kp N &kp C &kp E &kp L &kp L &kp A &kp T &kp I &kp O &kp N &kp LS(T) &kp O &kp K &kp E &kp N)
+    TYPE_SEQ(ld_ce, &kp SPACE &kp QMARK &kp QMARK &kp EQUAL &kp SPACE)
+    TYPE_SEQ(ld_cf, &kp DOT &kp LS(C) &kp O &kp N &kp F &kp I &kp G &kp U &kp R &kp E &kp LS(A) &kp W &kp A &kp I &kp T &kp LPAR &kp F &kp A &kp L &kp S &kp E &kp RPAR)
+    TYPE_SEQ(ld_cg, &kp LBRC &kp SPACE &kp G &kp E &kp T &kp SEMI &kp SPACE &kp S &kp E &kp T &kp SEMI &kp SPACE &kp RBRC)
+    TYPE_SEQ(ld_ci, &kp LBRC &kp SPACE &kp G &kp E &kp T &kp SEMI &kp SPACE &kp I &kp N &kp I &kp T &kp SEMI &kp SPACE &kp RBRC)
+    TYPE_SEQ(ld_cl, &kp LS(C) &kp O &kp N &kp S &kp O &kp L &kp E &kp DOT &kp LS(W) &kp R &kp I &kp T &kp E &kp LS(L) &kp I &kp N &kp E &kp LPAR &kp RPAR &kp SEMI &kp LEFT &kp LEFT)
+    TYPE_SEQ(ld_cn, &kp SPACE &kp I &kp S &kp SPACE &kp N &kp O &kp T &kp SPACE &kp N &kp U &kp L &kp L)
+    TYPE_SEQ(ld_cr, &kp R &kp E &kp T &kp U &kp R &kp N &kp SPACE)
+    TYPE_SEQ(ld_ct, &kp FSLH &kp FSLH &kp SPACE &kp LS(T) &kp LS(O) &kp LS(D) &kp LS(O) &kp COLON &kp SPACE)
+    TYPE_SEQ(ld_cx, &kp FSLH &kp FSLH &kp FSLH &kp SPACE)
+    TYPE_SEQ(ld_dd, &kp D &kp O &kp T &kp N &kp E &kp T &kp SPACE)
+    TYPE_SEQ(ld_db, &kp D &kp O &kp T &kp N &kp E &kp T &kp SPACE &kp B &kp U &kp I &kp L &kp D)
+    TYPE_SEQ(ld_dt, &kp D &kp O &kp T &kp N &kp E &kp T &kp SPACE &kp T &kp E &kp S &kp T)
+    TYPE_SEQ(ld_dr, &kp D &kp O &kp T &kp N &kp E &kp T &kp SPACE &kp R &kp U &kp N)
+    TYPE_SEQ(ld_dw, &kp D &kp O &kp T &kp N &kp E &kp T &kp SPACE &kp W &kp A &kp T &kp C &kp H)
+    TYPE_SEQ(ld_df, &kp D &kp O &kp T &kp N &kp E &kp T &kp SPACE &kp F &kp O &kp R &kp M &kp A &kp T)
+    TYPE_SEQ(ld_de, &kp D &kp O &kp T &kp N &kp E &kp T &kp SPACE &kp E &kp F &kp SPACE)
+    TYPE_SEQ(ld_dp, &kp D &kp O &kp T &kp N &kp E &kp T &kp SPACE &kp P &kp U &kp B &kp L &kp I &kp S &kp H)
+    TYPE_SEQ(ld_da, &kp D &kp O &kp T &kp N &kp E &kp T &kp SPACE &kp A &kp D &kp D &kp SPACE &kp P &kp A &kp C &kp K &kp A &kp G &kp E &kp SPACE)
+    TYPE_SEQ(ld_gg, &kp G &kp I &kp T &kp SPACE)
+    TYPE_SEQ(ld_gs, &kp G &kp I &kp T &kp SPACE &kp S &kp T &kp A &kp T &kp U &kp S)
+    TYPE_SEQ(ld_gd, &kp G &kp I &kp T &kp SPACE &kp D &kp I &kp F &kp F)
+    TYPE_SEQ(ld_gc, &kp G &kp I &kp T &kp SPACE &kp C &kp O &kp M &kp M &kp I &kp T &kp SPACE &kp MINUS &kp M &kp SPACE &kp DQT &kp SPACE &kp DQT &kp SPACE &kp LEFT)
+    TYPE_SEQ(ld_ga, &kp G &kp I &kp T &kp SPACE &kp A &kp D &kp D &kp SPACE)
+    TYPE_SEQ(ld_gf, &kp G &kp I &kp T &kp SPACE &kp F &kp E &kp T &kp C &kp H &kp SPACE &kp MINUS &kp MINUS &kp P &kp R &kp U &kp N &kp E)
+    TYPE_SEQ(ld_gp, &kp G &kp I &kp T &kp SPACE &kp P &kp U &kp S &kp H)
+    TYPE_SEQ(ld_gu, &kp G &kp I &kp T &kp SPACE &kp P &kp U &kp L &kp L)
+    TYPE_SEQ(ld_gl, &kp G &kp I &kp T &kp SPACE &kp L &kp O &kp G &kp SPACE &kp MINUS &kp MINUS &kp O &kp N &kp E &kp L &kp I &kp N &kp E &kp SPACE &kp MINUS &kp MINUS &kp G &kp R &kp A &kp P &kp H &kp SPACE &kp MINUS &kp MINUS &kp D &kp E &kp C &kp O &kp R &kp A &kp T &kp E)
+    TYPE_SEQ(ld_gw, &kp G &kp I &kp T &kp SPACE &kp S &kp W &kp I &kp T &kp C &kp H &kp SPACE)
+    TYPE_SEQ(ld_gn, &kp G &kp I &kp T &kp SPACE &kp S &kp W &kp I &kp T &kp C &kp H &kp SPACE &kp MINUS &kp C &kp SPACE)
+    TYPE_SEQ(ld_e, &kp GRAVE &kp LS(E))
+    TYPE_SEQ(ld_te, &kp SQT &kp LS(E))
+    TYPE_SEQ(ld_f, &kp GRAVE &kp SPACE &kp GRAVE &kp SPACE &kp GRAVE &kp SPACE &kp RET &kp RET &kp GRAVE &kp SPACE &kp GRAVE &kp SPACE &kp GRAVE &kp SPACE &kp UP &kp HOME)
+    TYPE_SEQ(ld_mb, &kp STAR &kp STAR &kp STAR &kp STAR &kp LEFT &kp LEFT)
+    TYPE_SEQ(ld_mi, &kp STAR &kp STAR &kp LEFT)
+    TYPE_SEQ(ld_mc, &kp GRAVE &kp SPACE &kp GRAVE &kp SPACE &kp LEFT)
+    TYPE_SEQ(ld_ms, &kp GRAVE &kp SPACE &kp GRAVE &kp SPACE &kp GRAVE &kp SPACE &kp C &kp LS(N3) &kp RET &kp RET &kp GRAVE &kp SPACE &kp GRAVE &kp SPACE &kp GRAVE &kp SPACE &kp UP &kp HOME)
+    TYPE_SEQ(ld_ml, &kp LBKT &kp RBKT &kp LPAR &kp RPAR &kp LEFT &kp LEFT &kp LEFT)
+    TYPE_SEQ(ld_mt, &kp MINUS &kp SPACE &kp LBKT &kp SPACE &kp RBKT &kp SPACE)
+    TYPE_SEQ(ld_mq, &kp GT &kp SPACE)
+    TYPE_SEQ(ld_mh, &kp HASH &kp HASH &kp SPACE)
+    TYPE_SEQ(ld_ta, &kp GRAVE &kp LS(A))
+    TYPE_SEQ(ld_ti, &kp GRAVE &kp LS(I))
+    TYPE_SEQ(ld_to, &kp GRAVE &kp LS(O))
+    TYPE_SEQ(ld_tu, &kp GRAVE &kp LS(U))
+    TYPE_SEQ(ld_tt, ALT_CODE(KP_N1, KP_N3, KP_N3))
+    TYPE_SEQ(ld_td, ALT_CODE(KP_N1, KP_N5, KP_N1))
+    TYPE_SEQ(ld_ts, ALT_CODE(KP_N1, KP_N5, KP_N0))
+    TYPE_SEQ(ld_tq, ALT_CODE(KP_N1, KP_N4, KP_N7) ALT_CODE(KP_N1, KP_N4, KP_N8) &kp LEFT)
+    TYPE_SEQ(ld_tg, ALT_CODE(KP_N1, KP_N7, KP_N1) ALT_CODE(KP_N1, KP_N8, KP_N7) &kp LEFT)
+    TYPE_SEQ(ld_tp, ALT_CODE(KP_N1, KP_N4, KP_N6))
+    TYPE_SEQ(ld_tm, ALT_CODE(KP_N1, KP_N5, KP_N3))
+    TYPE_SEQ(ld_tc, ALT_CODE(KP_N1, KP_N6, KP_N9))
+    TYPE_SEQ(ld_tr, ALT_CODE(KP_N1, KP_N7, KP_N4))
+
+    // Send shortcuts after release so the final letter can be reused.
+    TYPE_SEQ(ld_xd, &kp LG(D))
+    TYPE_SEQ(ld_xe, &kp LG(E))
+    TYPE_SEQ(ld_xl, &kp LG(L))
+    TYPE_SEQ(ld_xm, &kp LG(DOT))
+    TYPE_SEQ(ld_xp, &kp LG(P))
+    TYPE_SEQ(ld_xr, &kp LG(R))
+    TYPE_SEQ(ld_s, &kp LG(LS(S)))
+    TYPE_SEQ(ld_wp, &kp LG(LA(P)))
+
     behaviors {
         leader: leader {
             compatible = "zmk,behavior-leader-key";
             #binding-cells = <0>;
 
-            braces {
-                sequence = <K N>;
-                bindings = <&mc_braces>;
-            };
+            seq_a { sequence = <A>; bindings = <&ld_a>; };
+            seq_e { sequence = <E>; bindings = <&ld_e>; };
+            seq_f { sequence = <F>; bindings = <&ld_f>; };
+            seq_i { sequence = <I>; bindings = <&ld_i>; };
+            seq_l { sequence = <L>; bindings = <&last_dev>; };
+            seq_n { sequence = <N>; bindings = <&ld_n>; };
+            seq_p { sequence = <P>; bindings = <&kp LG(V)>; };
+            seq_q { sequence = <Q>; bindings = <&ld_q>; };
+            seq_r { sequence = <R>; bindings = <&ld_r>; };
+            seq_s { sequence = <S>; bindings = <&ld_s>; };
+            seq_u { sequence = <U>; bindings = <&out OUT_TOG>; };
+            seq_v { sequence = <V>; bindings = <&ld_v>; };
+            seq_ba { sequence = <B A>; bindings = <&bt BT_SEL 0>; };
+            seq_bb { sequence = <B B>; bindings = <&out OUT_BLE>; };
+            seq_bd { sequence = <B D>; bindings = <&bt BT_SEL 2>; };
+            seq_bf { sequence = <B F>; bindings = <&bt BT_SEL 3>; };
+            seq_bg { sequence = <B G>; bindings = <&bt BT_SEL 4>; };
+            seq_bs { sequence = <B S>; bindings = <&bt BT_SEL 1>; };
+            seq_bu { sequence = <B U>; bindings = <&out OUT_USB>; };
+            seq_ca { sequence = <C A>; bindings = <&ld_ca>; };
+            seq_cb { sequence = <C B>; bindings = <&mc_braces>; };
+            seq_cc { sequence = <C C>; bindings = <&ld_cc>; };
+            seq_ce { sequence = <C E>; bindings = <&ld_ce>; };
+            seq_cf { sequence = <C F>; bindings = <&ld_cf>; };
+            seq_cg { sequence = <C G>; bindings = <&ld_cg>; };
+            seq_ci { sequence = <C I>; bindings = <&ld_ci>; };
+            seq_cl { sequence = <C L>; bindings = <&ld_cl>; };
+            seq_cn { sequence = <C N>; bindings = <&ld_cn>; };
+            seq_cr { sequence = <C R>; bindings = <&ld_cr>; };
+            seq_ct { sequence = <C T>; bindings = <&ld_ct>; };
+            seq_cx { sequence = <C X>; bindings = <&ld_cx>; };
+            seq_da { sequence = <D A>; bindings = <&ld_da>; };
+            seq_db { sequence = <D B>; bindings = <&ld_db>; };
+            seq_dd { sequence = <D D>; bindings = <&ld_dd>; };
+            seq_de { sequence = <D E>; bindings = <&ld_de>; };
+            seq_df { sequence = <D F>; bindings = <&ld_df>; };
+            seq_dp { sequence = <D P>; bindings = <&ld_dp>; };
+            seq_dr { sequence = <D R>; bindings = <&ld_dr>; };
+            seq_dt { sequence = <D T>; bindings = <&ld_dt>; };
+            seq_dw { sequence = <D W>; bindings = <&ld_dw>; };
+            seq_ga { sequence = <G A>; bindings = <&ld_ga>; };
+            seq_gc { sequence = <G C>; bindings = <&ld_gc>; };
+            seq_gd { sequence = <G D>; bindings = <&ld_gd>; };
+            seq_gf { sequence = <G F>; bindings = <&ld_gf>; };
+            seq_gg { sequence = <G G>; bindings = <&ld_gg>; };
+            seq_gl { sequence = <G L>; bindings = <&ld_gl>; };
+            seq_gn { sequence = <G N>; bindings = <&ld_gn>; };
+            seq_gp { sequence = <G P>; bindings = <&ld_gp>; };
+            seq_gs { sequence = <G S>; bindings = <&ld_gs>; };
+            seq_gu { sequence = <G U>; bindings = <&ld_gu>; };
+            seq_gw { sequence = <G W>; bindings = <&ld_gw>; };
+            seq_mb { sequence = <M B>; bindings = <&ld_mb>; };
+            seq_mc { sequence = <M C>; bindings = <&ld_mc>; };
+            seq_mh { sequence = <M H>; bindings = <&ld_mh>; };
+            seq_mi { sequence = <M I>; bindings = <&ld_mi>; };
+            seq_ml { sequence = <M L>; bindings = <&ld_ml>; };
+            seq_mq { sequence = <M Q>; bindings = <&ld_mq>; };
+            seq_ms { sequence = <M S>; bindings = <&ld_ms>; };
+            seq_mt { sequence = <M T>; bindings = <&ld_mt>; };
+            seq_ta { sequence = <T A>; bindings = <&ld_ta>; };
+            seq_tc { sequence = <T C>; bindings = <&ld_tc>; };
+            seq_td { sequence = <T D>; bindings = <&ld_td>; };
+            seq_te { sequence = <T E>; bindings = <&ld_te>; };
+            seq_tg { sequence = <T G>; bindings = <&ld_tg>; };
+            seq_ti { sequence = <T I>; bindings = <&ld_ti>; };
+            seq_tm { sequence = <T M>; bindings = <&ld_tm>; };
+            seq_to { sequence = <T O>; bindings = <&ld_to>; };
+            seq_tp { sequence = <T P>; bindings = <&ld_tp>; };
+            seq_tq { sequence = <T Q>; bindings = <&ld_tq>; };
+            seq_tr { sequence = <T R>; bindings = <&ld_tr>; };
+            seq_ts { sequence = <T S>; bindings = <&ld_ts>; };
+            seq_tt { sequence = <T T>; bindings = <&ld_tt>; };
+            seq_tu { sequence = <T U>; bindings = <&ld_tu>; };
+            seq_wc { sequence = <W C>; bindings = <&kp LG(LA(F16))>; };
+            seq_wf { sequence = <W F>; bindings = <&kp LG(LA(C))>; };
+            seq_wh { sequence = <W H>; bindings = <&kp LG(LA(F17))>; };
+            seq_wm { sequence = <W M>; bindings = <&kp LG(LS(RIGHT))>; };
+            seq_wp { sequence = <W P>; bindings = <&ld_wp>; };
+            seq_wr { sequence = <W R>; bindings = <&kp LG(LA(G))>; };
+            seq_wt { sequence = <W T>; bindings = <&kp LG(LA(F15))>; };
+            seq_wv { sequence = <W V>; bindings = <&kp LG(LA(F18))>; };
+            seq_ww { sequence = <W W>; bindings = <&kp LG(LA(S))>; };
+            seq_xd { sequence = <X D>; bindings = <&ld_xd>; };
+            seq_xe { sequence = <X E>; bindings = <&ld_xe>; };
+            seq_xl { sequence = <X L>; bindings = <&ld_xl>; };
+            seq_xm { sequence = <X M>; bindings = <&ld_xm>; };
+            seq_xp { sequence = <X P>; bindings = <&ld_xp>; };
+            seq_xr { sequence = <X R>; bindings = <&ld_xr>; };
+            seq_xt { sequence = <X T>; bindings = <&kp LC(LS(ESC))>; };
+            seq_zd { sequence = <Z D>; bindings = <&to DEF>; };
+            seq_zi { sequence = <Z I>; bindings = <&build_id>; };
+            seq_zq { sequence = <Z Q>; bindings = <&to QWERTY>; };
         };
     };
 };
+
+#undef TYPE_SEQ
+#undef ALT_CODE

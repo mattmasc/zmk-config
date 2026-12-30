@@ -156,9 +156,65 @@ For the opening delimiter combos and their Symbol-layer counterparts,
 inserts a multiline pair. For example, **Shift + F + C** inserts `()`
 and leaves the cursor inside.
 
-For a brace block at the end of the current line, hold **Ctrl** and tap
-**Repeat** to activate Leader. Release Ctrl, then type **K**, **N** in
-sequence. Leader matches the emitted letters, including in QWERTY.
+### Leader
+
+Hold **Ctrl** and tap **Repeat** to activate Leader. Release Ctrl, then
+tap the letters in order on the active layout, including QWERTY. For
+example, tap **G** then **S**
+for `git status`. A mismatched key cancels Leader and passes through.
+Wait for text to finish before typing more. Terminal commands leave Enter to you.
+
+| Single key | Result |
+| --- | --- |
+| A / N / Q | ` => ` / ` ?? ` / `?.` |
+| I / V / R | Interpolated, verbatim or raw C# string with the cursor inside |
+| E / F | È / fenced Markdown block |
+| L / U | Last Device / toggle USB and Bluetooth |
+| S / P | Screen snip / clipboard history |
+
+<details>
+<summary>Two-letter Leader reference</summary>
+
+Tap the prefix once, then the indicated letter. For example, **D D** types
+`dotnet` with a trailing space. Pair insertion assumes a plain text editor.
+Automatic pairing or indentation in an IDE can change the cursor position.
+
+| Prefix | Second key and result |
+| --- | --- |
+| C | A `async Task `, B brace block at line end, C `CancellationToken cancellationToken`, E ` ??= ` |
+| C | F `.ConfigureAwait(false)`, G `{ get; set; }`, I `{ get; init; }`, L `Console.WriteLine();` with cursor inside |
+| C | N ` is not null`, R `return `, T `// TODO: `, X `/// ` |
+| D | D `dotnet `, B build, T test, R run, W watch, F format, E ef, P publish, A add package |
+| G | G `git `, S status, D diff, C `commit -m ""` with cursor inside, A add, F fetch --prune |
+| G | P push, U pull, L log --oneline --graph --decorate, W switch, N switch -c |
+| M | B bold, I italic, C inline code, S C# fence, L link, T task, Q quote, H level-two heading |
+| T | A À, E É, I Ì, O Ò, U Ù (US-International) |
+| T | T …, D —, S –, Q “”, G «», P ’, M ™, C ©, R ® (Windows numeric Alt codes, Num Lock on, Western code page) |
+| B | U prefer USB, B prefer Bluetooth, A/S/D/F/G select profiles 0/1/2/3/4 |
+| Z | I Build ID, Q QWERTY, D Default |
+| X | E Explorer, T Task Manager, L lock, D desktop, R Run, M emoji, P projection |
+| W | M move to the monitor on the right (Windows+Shift+Right) |
+
+Leader **W W** toggles centered floating (Win+Alt+S), **W F** toggles
+fullscreen (Win+Alt+C), **W R** reloads GlazeWM (Win+Alt+G), and **W P**
+pauses or resumes it (Win+Alt+P).
+
+For **W T** (tile), **W C** (center in floating mode), **W H** (horizontal)
+and **W V** (vertical), add these entries to the existing `keybindings` list
+in `%USERPROFILE%\.glzr\glazewm\config.yaml` and reload with **W R**.
+
+```yaml
+  - bindings: ['lwin+lalt+f15'] # W T
+    commands: ['set-tiling']
+  - bindings: ['lwin+lalt+f16'] # W C
+    commands: ['set-floating --centered']
+  - bindings: ['lwin+lalt+f17'] # W H
+    commands: ['set-tiling-direction horizontal']
+  - bindings: ['lwin+lalt+f18'] # W V
+    commands: ['set-tiling-direction vertical']
+```
+
+</details>
 
 ### Dynamic Macros
 
