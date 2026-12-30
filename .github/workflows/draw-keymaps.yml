@@ -15,8 +15,7 @@ jobs:
     permissions:
       contents: write # allow workflow to commit to the repo
     with:
-      # Use the triggering commit's message, prepending the "[Draw]" tag
-      commit_message: "[Draw] ${{ github.event.head_commit.message }}"
+      commit_message: "docs(keymap): regenerate keymap diagram"
       keymap_patterns: 'boards/shields/*/*.keymap' # path to the keymaps to parse
       config_path: 'keymap-drawer/config.yaml' # config file, ignored if not exists
       output_folder: 'keymap-drawer' # path to save produced SVG and keymap YAML files
