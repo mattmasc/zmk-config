@@ -15,6 +15,9 @@ draw_config:
     }
 
 parse_config:
+  mark_alternate_layer_activators: true
+  layer_legend_map:
+    "Symbol\u00a0·\u00a0Hold\u00a0either\u00a0thumb\u00a0key": Symbol
   modifier_fn_map:
     left_gui: Win
     right_gui: Win
