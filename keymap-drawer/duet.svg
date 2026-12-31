@@ -305,9 +305,8 @@ text.label {
 <g transform="translate(196, 196)" class="key keypos-34">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">-</text>
-<a href="#Symbol">
-<text x="0" y="23" class="key hold layer-activator">Symbol</text>
-</a></g>
+<text x="0" y="23" class="key hold">Symbol</text>
+</g>
 <g transform="translate(252, 196)" class="key keypos-35">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">Space</text>
@@ -338,9 +337,8 @@ text.label {
 <g transform="translate(532, 196)" class="key keypos-39">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">Shift</text>
-<a href="#Symbol">
-<text x="0" y="23" class="key hold layer-activator">Symbol</text>
-</a><text x="0" y="-23" class="key shifted"><tspan style="font-size: 78%">Caps Word</tspan></text>
+<text x="0" y="23" class="key hold">Symbol</text>
+<text x="0" y="-23" class="key shifted"><tspan style="font-size: 78%">Caps Word</tspan></text>
 </g>
 <g transform="translate(28, 252)" class="key keypos-40">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -948,8 +946,8 @@ text.label {
 </g>
 </g>
 </g>
-<g transform="translate(30, 1344)" class="layer-Symbol">
-<text x="0" y="28" class="label" id="Symbol">Symbol</text>
+<g transform="translate(30, 1344)" class="layer-Symbol · Hold either thumb key">
+<text x="0" y="28" class="label" id="SymbolHoldeitherthumbkey">Symbol · Hold either thumb key</text>
 <g transform="translate(0, 56)">
 <g transform="translate(84, 28)" class="key keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -1124,9 +1122,8 @@ text.label {
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
 <text x="0" y="0" class="key trans tap">▽</text>
 </g>
-<g transform="translate(532, 196)" class="key trans keypos-39">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
-<text x="0" y="0" class="key trans tap">▽</text>
+<g transform="translate(532, 196)" class="key held alternate keypos-39">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key held alternate"/>
 </g>
 <g transform="translate(28, 252)" class="key trans keypos-40">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans"/>
