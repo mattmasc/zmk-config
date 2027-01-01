@@ -1,0 +1,11 @@
+#include <dt-bindings/zmk/select_word.h>
+
+/ {
+    behaviors {
+        select_text: select_text {
+            compatible = "zmk,behavior-select-word";
+            #binding-cells = <1>;
+            timeout-ms = <2000>;
+        };
+    };
+};

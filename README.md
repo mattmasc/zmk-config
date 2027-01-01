@@ -151,6 +151,16 @@ and QWERTY.
 | **N + M** | Backslash | **A + /** | `!` |
 | **T + K** | `*` | **E + ;** | `$` |
 
+Tap **Select word** or **Select line** to start a selection. Repeat the same
+combo within two seconds to extend it to the right or down. Hold **Select
+word** to keep extending through words. To keep extending through lines,
+select the first line and then press and hold **Select line** again. Typing
+or moving the cursor with another key starts a fresh selection next time.
+Holding Shift with **Select word** selects a line.
+
+The selection behavior comes from the pinned
+[zmk-getreuer module](https://github.com/mattmasc/zmk-getreuer).
+
 For the opening delimiter combos and their Symbol-layer counterparts,
 **Shift** inserts both delimiters with the cursor between them. **Ctrl**
 inserts a multiline pair. For example, **Shift + F + C** inserts `()`

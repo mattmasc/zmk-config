@@ -15,6 +15,8 @@ draw_config:
     }
 
 parse_config:
+  zmk_additional_includes:
+    - modules/zmk/getreuer/include
   mark_alternate_layer_activators: true
   layer_legend_map:
     "Symbol\u00a0·\u00a0Hold\u00a0either\u00a0thumb\u00a0key": Symbol
@@ -54,8 +56,8 @@ parse_config:
     '&kp GRAVE': "Grave\nAccent"
     '&kp SQT': "Acute\nAccent"
 
-    '&mc_selword': Select Word
-    '&mc_selline': Select Line
+    '&select_text SW_WORD': Select Word
+    '&select_text SW_LINE': Select Line
     '&mc_lpar_pair': '(|)'
     '&mc_lpar_open': '(⏎)'
     '&mc_lbkt_pair': '[|]'

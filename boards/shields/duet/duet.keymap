@@ -8,6 +8,7 @@
 
 #include "definitions/keycodes.h"
 #include "definitions/config.dtsi"
+#include "features/select_text.dtsi"
 #include "features/combos.dtsi"  // requires config.dtsi
 #include "features/mouse.dtsi"
 #include "features/leader.dtsi"  // requires config.dtsi

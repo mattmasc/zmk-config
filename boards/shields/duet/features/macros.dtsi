@@ -49,8 +49,6 @@
     TAP_MACRO(mc_undo, &kp LC(Z))
     TAP_MACRO(mc_redo, &kp LC(Y))
 
-    TAP_MACRO(mc_selword, &kp LC(LEFT) &kp LC(LS(RIGHT)))
-    TAP_MACRO(mc_selline, &kp HOME &kp LS(END))
 
     TAP_MACRO(mc_dot_spc, &kp DOT &kp SPACE &sk LSHFT)
 
