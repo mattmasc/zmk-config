@@ -22,6 +22,10 @@ parse_config:
     left_gui: Win
     right_gui: Win
   raw_binding_map:
+    '&game_chat_open': Open Chat
+    '&game_chat_send': Send Chat
+    '&game_chat_cancel': Cancel Chat
+    '&tog GAME': Toggle Game
     '&mkp LCLK': "Left\nClick"
     '&mkp RCLK': "Right\nClick"
     '&mkp MCLK': "Middle\nClick"

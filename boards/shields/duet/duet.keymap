@@ -13,6 +13,7 @@
 #include "features/leader.dtsi"  // requires config.dtsi
 #include "features/magic.dtsi"   // requires config.dtsi
 #include "features/macros.dtsi"
+#include "features/game.dtsi"    // requires macros.dtsi
 #include "features/morph.dtsi"
 #include "features/holdtap.dtsi"
 
@@ -166,7 +167,7 @@ ___        ___       ___     ___     ___                                        
 
         system_layer {
 /*
-________| BOOT  |  XXX  |  XXX  |  XXX  |BuildID|                                  |  XXX  |  XXX  |  XXX  |  XXX  |  XXX  |________
+________| BOOT  |  XXX  |  XXX  |  XXX  |BuildID|                                  | Game  |  XXX  |  XXX  |  XXX  |  XXX  |________
 | BT 4  | BT 3  | BT 2  | BT 1  | BT 0  |  XXX  |                                  |  XXX  | EP_ON |EP_OFF |  XXX  |  XXX  |  XXX  |
 |BT CLR |  XXX  |  USB  |  BLE  |  TOG  | Last  |________                  ________|  XXX  |  DEF  |QWERTY |  XXX  |  XXX  |  XXX  |
                                 |  ___  |  ___  |  ___  |                  |  ___  |  ___  |  ___  |
@@ -174,11 +175,41 @@ ________| BOOT  |  XXX  |  XXX  |  XXX  |BuildID|                               
 |  ___  |  ___  |  ___  |  ___  |  ___  |                                                          |  ___  |  ___  |  ___  |
 */
             bindings = <
-              &bootloader   XXX           XXX           XXX           &build_id          XXX  XXX                XXX                XXX  XXX
+              &bootloader   XXX           XXX           XXX           &build_id          &tog GAME  XXX                XXX                XXX  XXX
 &bt BT_SEL 4  &bt BT_SEL 3  &bt BT_SEL 2  &bt BT_SEL 1  &bt BT_SEL 0  XXX                XXX  &ext_power EP_ON   &ext_power EP_OFF  XXX  XXX  XXX
 &bt BT_CLR    XXX           &out OUT_USB  &out OUT_BLE  &out OUT_TOG  &last_dev          XXX  &to DEF            &to QWERTY         XXX  XXX  XXX
                                           XXX           XXX           XXX                XXX  XXX                XXX
 ___  ___  ___  ___   ___                                                                                               ___
+            >;
+        };
+
+        game_layer {
+            bindings = <
+                       &kp Q     &kp W   &kp E   &kp R    &kp T             &kp Y   &kp U   &kp I     &kp O    &kp P
+&kp LSHFT              &kp A     &kp S   &kp D   &kp F    &kp G             &kp H   &kp J   &kp K     &kp L    &kp SEMI    &kp LALT
+&kp LCTRL              &kp Z     &kp X   &kp C   &kp V    &kp B             &kp N   &kp M   &kp COMMA &kp DOT  &kp FSLH    &kp ESC
+                                         &kp SPACE &mo GAME_NUM &kp TAB       &game_chat_open &kp BSPC &tog GAME
+XXX                    XXX       XXX     XXX             XXX                                                       XXX
+            >;
+        };
+
+        game_chat_layer {
+            bindings = <
+                   ___  ___  ___  ___  ___                  ___  ___  ___  ___  ___
+              ___  ___  ___  ___  ___  ___                  ___  ___  ___  ___  ___  ___
+              ___  ___  ___  ___  ___  ___                  ___  ___  ___  ___  ___  ___
+                             ___  ___  ___                   &game_chat_send  ___  &game_chat_cancel
+              ___  ___  ___  ___  ___                                               ___
+            >;
+        };
+
+        game_numbers_layer {
+            bindings = <
+                   &kp N1  ___     &kp N2  &kp N3  ___       &kp N6  &kp N7  &kp N8  &kp N9  &kp N0
+              ___  ___     ___     ___     &kp N4  ___          ___     ___     ___     ___     ___     ___
+              ___  ___     ___     ___     &kp N5  ___          ___     ___     ___     ___     ___     ___
+                                   ___     ___     ___          ___     ___     ___
+              ___  ___     ___     ___     ___                                                          ___
             >;
         };
     };

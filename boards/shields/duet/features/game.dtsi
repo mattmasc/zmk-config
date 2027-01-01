@@ -1,0 +1,29 @@
+/ {
+    behaviors {
+        game_layer_on: game_layer_on {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            locking;
+            toggle-mode = "on";
+        };
+
+        game_layer_off: game_layer_off {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            locking;
+            toggle-mode = "off";
+        };
+    };
+
+    // Use locking toggles to match &tog GAME. Keep a normal-length keypress for BLE.
+    #define GAME_CHAT_MACRO(NAME, KEY, ON, OFF) \
+        MACRO(NAME, &macro_tap_time 20 &macro_wait_time 16 &macro_tap \
+                    &kp KEY &game_layer_on ON &game_layer_off OFF)
+
+    // Preserve the active typing layout underneath Game while chat is open.
+    GAME_CHAT_MACRO(game_chat_open, RET, CHAT, GAME)
+    GAME_CHAT_MACRO(game_chat_send, RET, GAME, CHAT)
+    GAME_CHAT_MACRO(game_chat_cancel, ESC, GAME, CHAT)
+
+    #undef GAME_CHAT_MACRO
+};

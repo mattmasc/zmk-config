@@ -226,6 +226,26 @@ in `%USERPROFILE%\.glzr\glazewm\config.yaml` and reload with **W R**.
 Keystrokes reach the host during recording. A new recording replaces the old
 one, and rebooting clears it.
 
+## Game layer
+
+Hold **Repeat** for System and tap the **X** position to enter Game. Tap the
+**right Shift thumb** to exit. Game uses plain QWERTY letters with
+dedicated left Shift and Ctrl, so holding movement keys works without
+triggering home-row modifiers. The left thumbs are **Space**, **Game Numbers**,
+and **Tab** from left to right. Left Alt is on the far-right home-row key.
+
+For one-handed hotbar selection, hold **Game Numbers** with your left thumb.
+**Q, E, R, F, V** send **1, 2, 3, 4, 5**, respectively. WASD still sends
+movement keys. **Y, U, I, O, P** send **6–0** when you need the rest of the
+number row.
+The rightmost key on the bottom letter row sends Escape during gameplay.
+
+Tap the **Repeat thumb** to open in-game chat using the typing layout you were
+on before entering Game. Tap it again to send and return to Game, or press
+the **right Shift thumb** to send Escape and return.
+This assumes the game uses Enter to open and send chat. Base-layer combos
+are inactive while Game or Game Chat is active.
+
 ## Mouse and media
 
 On **Media**, the **S T N C** positions move the pointer left, up, down, and
